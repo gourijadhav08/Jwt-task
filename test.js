@@ -1,0 +1,32 @@
+const http = require('http');
+
+const data = JSON.stringify({
+  email: 'test@test.com',
+  name: 'test',
+  password: 'password'
+});
+
+const options = {
+  hostname: 'localhost',
+  port: 3000,
+  path: '/api/auth/register',
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Content-Length': data.length
+  }
+};
+
+const req = http.request(options, (res) => {
+  console.log(`Status Code: ${res.statusCode}`);
+  res.on('data', (chunk) => {
+    console.log(`Response: ${chunk}`);
+  });
+});
+
+req.on('error', (error) => {
+  console.error(error);
+});
+
+req.write(data);
+req.end();

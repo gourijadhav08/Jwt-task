@@ -1,7 +1,10 @@
 const express = require('express')
 const authRouter = require('./auth/auth.router');
 const app = express();
+const cookieParser = require("cookie-parser")
 
 app.use(express.json());
+app.use(cookieParser())
+
 app.use("/api/auth", authRouter);
 module.exports = app;

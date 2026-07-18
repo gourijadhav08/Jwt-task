@@ -1,11 +1,11 @@
-require('dotenv').config()
+require('dotenv').config({ path: './src/.env' })
 const app = require('./src/app')
 const connectToDB = require("./src/config/database")
 
-connectToDB()
-
-app.listen(3000,()=>{
-    console.log('its ruinng yoyoy');
+connectToDB().then(()=>{
+    app.listen(3000,()=>{
+        console.log('its ruinng yoyoy');
+    })
 })
    
 

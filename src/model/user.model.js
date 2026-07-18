@@ -7,10 +7,10 @@ const userSchema = new mongoose.Schema({
           type: String,
           unique: true
      },
+
      password: String,
 })
 
-userSchema.plugin(uniqueValidator, { message: 'this email already exit' })
 
 const usermodel = mongoose.model("users", userSchema);
 
